@@ -7,7 +7,7 @@
       "android",
       "ios"
     ],
-    "version": "1.10.1",
+    "version": "1.11.0",
     "orientation": "portrait",
     "updates": {
       "fallbackToCacheTimeout": 0
@@ -17,7 +17,7 @@
     ],
     "android": {
       "package": "org.luomus.mobi",
-      "versionCode": 141,
+      "versionCode": 142,
       "adaptiveIcon": {
         "foregroundImage": "./assets/appIconAndroid.png",
         "backgroundColor": "#FFFFFF"
@@ -39,7 +39,7 @@
     },
     "ios": {
       "bundleIdentifier": "com.luomus.mobi",
-      "buildNumber": "1.10.1",
+      "buildNumber": "1.11.0",
       "icon": "./assets/appIconIOS.png",
       "supportsTablet": true,
       "infoPlist": {
@@ -84,7 +84,14 @@
           "imageWidth": 200
         }
       ],
-      "expo-build-properties",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class * extends androidx.room.RoomDatabase { <init>(); }\n-keep class * extends androidx.work.InputMerger { <init>(); }"
+          }
+        }
+      ],
       "expo-web-browser",
       [
         "@sentry/react-native/expo",
