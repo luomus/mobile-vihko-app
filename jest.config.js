@@ -15,7 +15,7 @@ module.exports = {
     '<rootDir>/setupTests.js'
   ],
   transformIgnorePatterns: [
-    'node_modules/(?!(jest-)?@?react-native|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|@sentry/react-native|native-base|react-redux)'
+    'node_modules/(?!(jest-)?@?react-native|react-clone-referenced-element|@react-native-community|expo(nent)?|@expo(nent)?/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|@sentry/react-native|native-base|react-redux|immer)'
   ],
   modulePathIgnorePatterns: [
     '.*__mocks__.*'
