@@ -39,7 +39,6 @@
     "expo-device": "~58.0.5",
     "expo-file-system": "~58.0.17",
     "expo-image-picker": "~58.0.10",
-    "expo-intent-launcher": "~58.0.3",
     "expo-linear-gradient": "~58.0.4",
     "expo-location": "~58.0.24",
     "expo-media-library": "~58.0.15",

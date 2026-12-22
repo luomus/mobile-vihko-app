@@ -1,6 +1,6 @@
 import * as Location from 'expo-location'
 import { LocationObject } from 'expo-location'
-import * as IntentLauncher from 'expo-intent-launcher'
+// import * as IntentLauncher from 'expo-intent-launcher'
 import { Alert, PermissionsAndroid, Platform } from 'react-native'
 import Colors from '../styles/Colors'
 import proj4 from 'proj4'
@@ -149,10 +149,10 @@ const requestBatteryOptimizationExemptionAsync = async () => {
           { cancelable: false }
         )
       })
-      await IntentLauncher.startActivityAsync(
-        'android.settings.APPLICATION_DETAILS_SETTINGS',
-        { data: 'package:org.luomus.mobi' }
-      )
+      // await IntentLauncher.startActivityAsync(
+      //   'android.settings.APPLICATION_DETAILS_SETTINGS',
+      //   { data: 'package:org.luomus.mobi' }
+      // )
     }
     await storageService.save('notFirstLoad', true)
   }
