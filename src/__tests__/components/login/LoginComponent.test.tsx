@@ -5,6 +5,12 @@ import Navigator from '../../../navigation/Navigator'
 import * as en from '../../../languages/translations/en.json'
 import * as fi from '../../../languages/translations/fi.json'
 import * as sv from '../../../languages/translations/sv.json'
+import { openBrowserAsync } from 'expo-web-browser'
+import Colors from '../../../styles/Colors'
+
+jest.mock('expo-web-browser', () => ({
+  openBrowserAsync: jest.fn().mockResolvedValue({ type: 'opened' })
+}))
 
 describe('LoginComponent', () => {
   it('should display the login component correctly', async () => {
@@ -50,6 +56,11 @@ describe('LoginComponent', () => {
 
     const tripFormA = await screen.findByText(fi['trip form'])
     expect(tripFormA).toBeDefined()
+    expect(openBrowserAsync).toHaveBeenCalledWith(expect.any(String), {
+      toolbarColor: Colors.primary5,
+      controlsColor: Colors.neutral2,
+      useProxyActivity: false
+    })
     fireEvent.press(screen.getByText(fi['trip form']))
     const cancel = await screen.findByText(fi['cancel'])
     expect(cancel).toBeDefined()

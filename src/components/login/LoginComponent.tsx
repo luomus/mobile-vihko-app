@@ -214,7 +214,11 @@ const LoginComponent = (props: Props) => {
 
     //open browser for login
     try {
-      await openBrowserAsync(result.loginURL, { toolbarColor: Colors.primary5, controlsColor: Colors.neutral2 })
+      await openBrowserAsync(result.loginURL, {
+        toolbarColor: Colors.primary5,
+        controlsColor: Colors.neutral2,
+        useProxyActivity: false
+      })
     } catch (error) {
       captureException(error)
       log.error({
